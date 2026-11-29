@@ -17,6 +17,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // WHY: Facebook và Zalo cần URL tuyệt đối cho og:image; metadataBase biến "/og-image.png" thành URL đầy đủ.
+  metadataBase: new URL("https://morphix.neuro.io.vn"),
   title: "Morphix — Đổi định dạng, nén & xử lý file 100% Offline (v0.1.7)",
   description:
     "Chuyển đổi định dạng, nén, tối ưu hoá ảnh, video, âm thanh, tài liệu ngay trên máy của bạn (Windows & Linux). 100% Offline, không gửi dữ liệu ra ngoài.",
@@ -33,10 +35,22 @@ export const metadata: Metadata = {
     title: "Morphix — Đổi định dạng, nén & xử lý file 100% Offline",
     description:
       "Chuyển đổi định dạng, nén, tối ưu hoá ảnh, video, âm thanh, tài liệu ngay trên máy. 100% Offline, viết bằng Rust.",
-    url: "https://morphix.app",
+    url: "https://morphix.neuro.io.vn",
     siteName: "Morphix",
     locale: "vi_VN",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1240,
+        height: 600,
+        alt: "Morphix - Chuyển đổi file ngay trên máy của bạn",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%230f766e'/><path d='M136 368V144L256 280L376 144V368' stroke='%23ffffff' stroke-width='48' stroke-linecap='square'/></svg>",

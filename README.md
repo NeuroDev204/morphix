@@ -2,12 +2,14 @@
 
 Đổi định dạng, nén, đổi cỡ và xử lý file ngay trên máy của bạn (Linux và Windows), không gửi gì ra ngoài. Bấm chuột phải lên file, chọn Morphix rồi chọn việc cần làm; file kết quả nằm cạnh file gốc và file gốc không bao giờ bị ghi đè. Khi việc xong, Morphix gửi một thông báo hệ thống.
 
+**Trang chủ và tải về:** https://morphix.neuro.io.vn
+
 Hỗ trợ: ảnh (JPG, PNG, WebP, AVIF, GIF, TIFF, BMP, sang PDF), âm thanh và video (MP3, M4A, WAV, FLAC, OGG, OPUS, MP4, MKV, WebM, MOV, AVI, GIF), văn bản và phụ đề (TXT, MD, SRT, VTT, CSV, TSV, HTML, DOCX), PDF sang TXT hoặc MD, nén/giải nén ZIP, TAR.GZ, 7Z.
 
 ## Cài đặt trên Windows
 
 - **Microsoft Store:** tìm "Morphix" trên Microsoft Store. Bản này đặt mục Morphix ngay trong menu chuột phải chính của Windows 11.
-- **Bản exe (`MorphixSetup.exe`):** tải từ trang tải về của Morphix, kèm file `MorphixSetup.exe.sha256` để đối chiếu (`certutil -hashfile MorphixSetup.exe SHA256`). Cài cho người dùng hiện tại, **không cần quyền quản trị**, và tự cài WebView2 Runtime nếu máy chưa có.
+- **Bản exe (`MorphixSetup.exe`):** tải từ [trang tải về của Morphix](https://morphix.neuro.io.vn), kèm file `MorphixSetup.exe.sha256` để đối chiếu (`certutil -hashfile MorphixSetup.exe SHA256`). Cài cho người dùng hiện tại, **không cần quyền quản trị**, và tự cài WebView2 Runtime nếu máy chưa có.
 - **Cảnh báo SmartScreen:** bản exe chưa được ký số nên lần chạy đầu Windows hiện "Windows protected your PC". Bấm **More info** rồi **Run anyway**. Đối chiếu SHA256 ở trên nếu bạn muốn chắc file không bị thay.
 - **Vị trí menu:** trên Windows 10 mục Morphix nằm ngay trong menu chuột phải. Trên Windows 11, bản exe nằm trong **Show more options**; bản Store nằm ở menu chính.
 - Gỡ: Settings → Apps, hoặc `morphix uninstall-integration` rồi xoá thư mục cài.
