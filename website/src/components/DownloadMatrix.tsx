@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Laptop,
   Terminal,
@@ -10,9 +10,21 @@ import {
   Check,
 } from "lucide-react";
 import { DOWNLOADS } from "@/constants/downloads";
+import { fetchPublicDownloadCount } from "@/lib/githubDownloads";
 
 export default function DownloadMatrix() {
   const [copied, setCopied] = useState(false);
+  const [downloadCount, setDownloadCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublicDownloadCount().then((count) => {
+      if (!cancelled) setDownloadCount(count);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleCopyCurl = async () => {
     try {
@@ -36,6 +48,14 @@ export default function DownloadMatrix() {
         <p className="text-sm text-slate-600">
           Chọn gói cài đặt phù hợp với hệ điều hành Windows hoặc Linux của bạn.
         </p>
+        {downloadCount !== null && (
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-semibold">
+              <Download className="w-3.5 h-3.5" />
+              Đã có {downloadCount.toLocaleString("vi-VN")}+ lượt tải trên Windows &amp; Linux
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
