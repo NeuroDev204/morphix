@@ -1,5 +1,7 @@
 # Morphix
 
+[![GitHub Downloads](https://img.shields.io/github/downloads/NeuroDev204/morphix/total?label=Downloads&color=0f766e)](https://github.com/NeuroDev204/morphix/releases)
+
 Đổi định dạng, nén, đổi cỡ và xử lý file ngay trên máy của bạn (Linux và Windows), không gửi gì ra ngoài. Bấm chuột phải lên file, chọn Morphix rồi chọn việc cần làm; file kết quả nằm cạnh file gốc và file gốc không bao giờ bị ghi đè. Khi việc xong, Morphix gửi một thông báo hệ thống.
 
 **Trang chủ và tải về:** https://morphix.neuro.io.vn
