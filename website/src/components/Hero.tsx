@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Download, Terminal, ShieldCheck, HardDrive, Cpu, Sparkles } from "lucide-react";
 import { DOWNLOADS } from "@/constants/downloads";
+import { trackEvent } from "@/lib/analytics";
 import HeroSimulator from "./HeroSimulator";
 
 export default function Hero() {
@@ -67,6 +68,12 @@ export default function Hero() {
             <a
               href={DOWNLOADS.windows.exe}
               id="btn-hero-win"
+              onClick={() =>
+                trackEvent("download_windows", {
+                  location: "hero",
+                  version: DOWNLOADS.version,
+                })
+              }
               className="btn-shimmer inline-flex items-center justify-center gap-3 h-14 px-8 rounded-2xl bg-teal-700 text-white font-bold text-base shadow-lg shadow-teal-900/20 hover:bg-teal-800 active:bg-teal-900 hover:-translate-y-0.5 transition-all group"
             >
               <Download className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />

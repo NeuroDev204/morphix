@@ -28,6 +28,13 @@ export default function PrivacyPolicy() {
         Khối thử đổi file xử lý file ngay trong trình duyệt của bạn. File không được tải lên máy chủ nào.
       </p>
 
+      <h2 className="mt-8 text-lg font-bold text-slate-900">Thống kê lượt truy cập website</h2>
+      <p className="mt-2">
+        Website có thể dùng Umami Analytics để đếm lượt xem trang và thao tác bấm nút tải về hoặc thử đổi file dưới
+        dạng ẩn danh, không dùng cookie và không lưu thông tin nhận diện cá nhân. Ứng dụng Morphix cài trên máy vẫn
+        hoàn toàn không thu thập dữ liệu.
+      </p>
+
       <h2 className="mt-8 text-lg font-bold text-slate-900">Quảng cáo trên website</h2>
       <p className="mt-2">
         Website này hiển thị quảng cáo của Google AdSense (một khung quảng cáo trong trang) và của Adsterra: một thanh thông báo nổi ở góc màn hình, và một tab quảng cáo

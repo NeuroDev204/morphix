@@ -10,6 +10,7 @@ import {
   Check,
 } from "lucide-react";
 import { DOWNLOADS } from "@/constants/downloads";
+import { trackEvent } from "@/lib/analytics";
 import { fetchPublicDownloadCount } from "@/lib/githubDownloads";
 
 export default function DownloadMatrix() {
@@ -29,6 +30,7 @@ export default function DownloadMatrix() {
   const handleCopyCurl = async () => {
     try {
       await navigator.clipboard.writeText(DOWNLOADS.linux.curlCommand);
+      trackEvent("copy_linux_curl", { version: DOWNLOADS.version });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -92,6 +94,12 @@ export default function DownloadMatrix() {
               </label>
               <a
                 href={DOWNLOADS.windows.exe}
+                onClick={() =>
+                  trackEvent("download_windows", {
+                    location: "matrix",
+                    version: DOWNLOADS.version,
+                  })
+                }
                 className="btn-shimmer w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-teal-700 text-white font-bold text-sm shadow-md shadow-teal-900/15 hover:bg-teal-800 active:bg-teal-900 hover:-translate-y-0.5 transition-all"
               >
                 <Download className="w-4 h-4" />

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import { ADSENSE, ADSTERRA } from "@/constants/ads";
+import { UMAMI } from "@/constants/analytics";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
@@ -75,6 +76,13 @@ export default function RootLayout({
         )}
         {ADSTERRA.socialBar && <Script src={ADSTERRA.socialBar} strategy="afterInteractive" />}
         {ADSTERRA.popunder && <Script src={ADSTERRA.popunder} strategy="afterInteractive" />}
+        {UMAMI.websiteId && (
+          <Script
+            src={UMAMI.scriptUrl}
+            data-website-id={UMAMI.websiteId}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

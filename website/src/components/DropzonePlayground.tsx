@@ -16,6 +16,7 @@ import {
   zipResults,
   resetEngines,
 } from "@/lib/convert/engines";
+import { trackEvent } from "@/lib/analytics";
 
 interface SourceFileItem {
   id: string;
@@ -240,6 +241,9 @@ export default function DropzonePlayground() {
       }
     }
 
+    if (filesToProcess.length > 0) {
+      trackEvent("web_convert", { mode: "shared", count: filesToProcess.length });
+    }
     await runConversionLoop(filesToProcess, currentSession);
   };
 
@@ -260,6 +264,9 @@ export default function DropzonePlayground() {
       }
     }
 
+    if (filesToProcess.length > 0) {
+      trackEvent("web_convert", { mode: "independent", count: filesToProcess.length });
+    }
     await runConversionLoop(filesToProcess, currentSession);
   };
 
