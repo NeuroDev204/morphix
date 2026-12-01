@@ -32,6 +32,12 @@ export const metadata: Metadata = {
     "chuyển định dạng",
   ],
   authors: [{ name: "NeuroDev204" }],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  // WHY env: mã xác minh Google Search Console là của chủ site; để trống thì không in thẻ.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     title: "Morphix — Đổi định dạng, nén & xử lý file 100% Offline",
     description:
@@ -58,6 +64,22 @@ export const metadata: Metadata = {
   },
 };
 
+// Dữ liệu có cấu trúc để Google hiểu đây là phần mềm tải về miễn phí.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Morphix",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Windows, Linux",
+  description:
+    "Chuyển đổi định dạng, nén và xử lý ảnh, video, âm thanh, tài liệu ngay trên máy, 100% offline.",
+  url: "https://morphix.neuro.io.vn",
+  image: "https://morphix.neuro.io.vn/og-image.png",
+  inLanguage: "vi",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Person", name: "NeuroDev204" },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,6 +88,10 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`scroll-smooth ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased selection:bg-teal-100 selection:text-teal-900 bg-grid-pattern font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         {ADSENSE.client && (
           <Script

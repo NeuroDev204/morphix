@@ -3,6 +3,7 @@ import { DOWNLOADS } from "@/constants/downloads";
 
 export const metadata: Metadata = {
   title: "Chính sách quyền riêng tư — Morphix",
+  alternates: { canonical: "/chinh-sach-rieng-tu" },
 };
 
 const link = "text-teal-700 font-semibold underline hover:text-teal-900";
