@@ -174,6 +174,11 @@ fn create_missing_dirs(dir: &Path) -> io::Result<Vec<PathBuf>> {
         }
     }
     fs::create_dir_all(dir)?;
+    // WHY chỉ bỏ bit ghi của nhóm/người khác: umask 002 tạo thư mục nhóm-ghi-được và Luciole bỏ qua script trong
+    // thư mục như vậy mà không báo lỗi; còn umask 077 thì giữ riêng tư như người dùng muốn.
+    for created in &missing {
+        set_mode(created, dir_mode(created)? & !0o022)?;
+    }
     missing.reverse();
     Ok(missing)
 }
@@ -225,8 +230,68 @@ fn set_mode(path: &Path, mode: u32) -> io::Result<()> {
     fs::set_permissions(path, fs::Permissions::from_mode(mode))
 }
 
+#[cfg(unix)]
+fn dir_mode(path: &Path) -> io::Result<u32> {
+    use std::os::unix::fs::PermissionsExt;
+    Ok(fs::metadata(path)?.permissions().mode() & 0o7777)
+}
+
+#[cfg(not(unix))]
+fn dir_mode(_path: &Path) -> io::Result<u32> {
+    Ok(0)
+}
+
 #[cfg(not(unix))]
 fn set_mode(_path: &Path, _mode: u32) -> io::Result<()> {
     // WHY no-op: quyền thực thi không áp dụng trên Windows; Task 18 dựa vào registry, không dựa vào mode.
     Ok(())
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    extern "C" {
+        fn umask(mask: u32) -> u32;
+    }
+
+    fn mode_of(path: &Path) -> u32 {
+        fs::metadata(path).unwrap().permissions().mode() & 0o7777
+    }
+
+    #[test]
+    fn publish_dirs_created_are_not_group_writable() {
+        let dir = tempfile::tempdir().unwrap();
+        // WHY đặt umask: máy có umask 022 sẽ không bao giờ làm test này hỏng.
+        let old = unsafe { umask(0o002) };
+        let mut tx = Transaction::new();
+        let result = publish_file(&dir.path().join("a/b/f"), b"x", 0o755, &mut tx);
+        unsafe { umask(old) };
+        result.unwrap();
+        assert_eq!(mode_of(&dir.path().join("a")), 0o755);
+        assert_eq!(mode_of(&dir.path().join("a/b")), 0o755);
+    }
+
+    #[test]
+    fn strict_umask_keeps_created_dirs_private() {
+        let dir = tempfile::tempdir().unwrap();
+        let old = unsafe { umask(0o077) };
+        let mut tx = Transaction::new();
+        let result = publish_file(&dir.path().join("a/f"), b"x", 0o755, &mut tx);
+        unsafe { umask(old) };
+        result.unwrap();
+        assert_eq!(mode_of(&dir.path().join("a")), 0o700);
+    }
+
+    #[test]
+    fn existing_dir_mode_is_kept() {
+        let dir = tempfile::tempdir().unwrap();
+        let existing = dir.path().join("a");
+        fs::create_dir(&existing).unwrap();
+        fs::set_permissions(&existing, fs::Permissions::from_mode(0o775)).unwrap();
+        let mut tx = Transaction::new();
+        publish_file(&existing.join("f"), b"x", 0o755, &mut tx).unwrap();
+        assert_eq!(mode_of(&existing), 0o775);
+    }
 }

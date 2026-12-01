@@ -24,6 +24,8 @@ pub enum ComponentId {
     NautilusScriptMenu,
     NemoScriptMenu,
     CajaScriptMenu,
+    /// Một mục `Morphix` trong menu Scripts của Luciole (Noctalia); mở vòng tròn chọn việc.
+    LucioleScript,
 }
 
 impl ComponentId {
@@ -45,6 +47,7 @@ impl ComponentId {
             ComponentId::NautilusScriptMenu => "nautilus_script_menu",
             ComponentId::NemoScriptMenu => "nemo_script_menu",
             ComponentId::CajaScriptMenu => "caja_script_menu",
+            ComponentId::LucioleScript => "luciole_script",
         }
     }
 }

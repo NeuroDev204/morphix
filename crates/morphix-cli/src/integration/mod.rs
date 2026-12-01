@@ -98,7 +98,7 @@ pub fn default_backend() -> Box<dyn IntegrationBackend> {
 /// Không làm gì và báo `unsupported` cho mọi thành phần; để CLI chạy đúng trên nền tảng chưa hỗ trợ.
 pub struct UnsupportedBackend;
 
-const ALL_COMPONENTS: [ComponentId; 16] = [
+const ALL_COMPONENTS: [ComponentId; 17] = [
     ComponentId::WindowsContextMenu,
     ComponentId::NautilusScript,
     ComponentId::NautilusAccel,
@@ -115,9 +115,10 @@ const ALL_COMPONENTS: [ComponentId; 16] = [
     ComponentId::NautilusScriptMenu,
     ComponentId::NemoScriptMenu,
     ComponentId::CajaScriptMenu,
+    ComponentId::LucioleScript,
 ];
 
-const INSTALLABLE_COMPONENTS: [ComponentId; 14] = [
+const INSTALLABLE_COMPONENTS: [ComponentId; 15] = [
     ComponentId::WindowsContextMenu,
     ComponentId::NautilusScript,
     ComponentId::NautilusAccel,
@@ -132,6 +133,7 @@ const INSTALLABLE_COMPONENTS: [ComponentId; 14] = [
     ComponentId::NautilusScriptMenu,
     ComponentId::NemoScriptMenu,
     ComponentId::CajaScriptMenu,
+    ComponentId::LucioleScript,
 ];
 
 impl IntegrationBackend for UnsupportedBackend {

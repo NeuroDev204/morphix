@@ -74,7 +74,7 @@ fn binaries_in(dir: &Path) -> BinaryPaths {
     BinaryPaths { morphix, gui }
 }
 
-const INSTALLABLE: [ComponentId; 14] = [
+const INSTALLABLE: [ComponentId; 15] = [
     ComponentId::WindowsContextMenu,
     ComponentId::NautilusScript,
     ComponentId::NautilusAccel,
@@ -89,6 +89,7 @@ const INSTALLABLE: [ComponentId; 14] = [
     ComponentId::NautilusScriptMenu,
     ComponentId::NemoScriptMenu,
     ComponentId::CajaScriptMenu,
+    ComponentId::LucioleScript,
 ];
 
 fn status_of(report: &IntegrationReport, id: ComponentId) -> ComponentStatus {
@@ -194,6 +195,7 @@ fn every_component_and_status_name_matches_the_contract() {
         ComponentId::NautilusScriptMenu,
         ComponentId::NemoScriptMenu,
         ComponentId::CajaScriptMenu,
+        ComponentId::LucioleScript,
     ]
     .iter()
     .map(|id| serde_json::to_value(id).unwrap())
@@ -216,7 +218,8 @@ fn every_component_and_status_name_matches_the_contract() {
             "thunar_action",
             "nautilus_script_menu",
             "nemo_script_menu",
-            "caja_script_menu"
+            "caja_script_menu",
+            "luciole_script"
         ]
     );
     let statuses: Vec<Value> = [
@@ -380,6 +383,7 @@ fn no_autostart_leaves_out_only_the_autostart_component() {
             ComponentId::NautilusScriptMenu,
             ComponentId::NemoScriptMenu,
             ComponentId::CajaScriptMenu,
+            ComponentId::LucioleScript,
         ]
     );
     assert!(!backend.entry_path(ComponentId::Autostart).exists());
@@ -795,6 +799,7 @@ fn install_integration_json_installs_linux_components_into_sandboxed_roots() {
             "not_applicable",
             "installed",
             "not_applicable",
+            "not_applicable",
             "not_applicable"
         ]
     );
@@ -820,7 +825,7 @@ fn no_autostart_flag_drops_autostart_in_the_cli_output() {
         .map(|c| c["id"].clone())
         .collect();
     assert!(!ids.contains(&json!("autostart")), "{ids:?}");
-    assert_eq!(ids.len(), 13);
+    assert_eq!(ids.len(), 14);
 }
 
 #[cfg(target_os = "linux")]
@@ -874,7 +879,7 @@ fn doctor_json_keeps_ffmpeg_and_data_dir_and_adds_integration_status() {
     assert!(json["log"].as_str().unwrap().ends_with("morphix.log"));
     assert_eq!(json["integration"]["overall"], "success");
     let components = json["integration"]["components"].as_array().unwrap();
-    assert_eq!(components.len(), 16);
+    assert_eq!(components.len(), 17);
     assert!(!data.join("morphix.log").exists());
 }
 
@@ -1704,7 +1709,7 @@ fn doctor_json_lists_every_integration_status_and_never_changes_files() {
         .assert();
     let json = stdout_json(&assert);
     let components = json["integration"]["components"].as_array().unwrap();
-    assert_eq!(components.len(), 16, "{json}");
+    assert_eq!(components.len(), 17, "{json}");
     for id in [
         "nautilus_extension",
         "desktop_context_menu",
@@ -3083,4 +3088,44 @@ fn a_user_file_inside_the_managed_scripts_folder_is_a_conflict_and_is_never_touc
     assert_eq!(all_paths(&root.join("data/nemo/scripts/Morphix việc nhanh")).len(), 2);
     backend.uninstall(ComponentId::NemoScriptMenu);
     assert!(mine.is_file());
+}
+
+#[cfg(unix)]
+#[test]
+fn luciole_script_installs_one_morphix_entry_and_uninstalls_cleanly() {
+    let f = tempdir().unwrap();
+    let binaries = binaries_in(f.path());
+    let root = f.path().join("root");
+    let session = static_menu_session(f.path(), &["luciole"], false);
+    let backend = linux_with(&root, session, scripted_tools(Vec::new()));
+    let id = ComponentId::LucioleScript;
+    assert_eq!(backend.inspect(id, &binaries).status, ComponentStatus::Missing);
+    assert_eq!(backend.install(id, &binaries).status, ComponentStatus::Installed);
+    let script = root.join("data/luciole/scripts/Morphix");
+    assert_eq!(
+        fs::read_to_string(&script).unwrap(),
+        nautilus_script_body(&binaries.morphix).unwrap()
+    );
+    assert_eq!(mode_of(&script), 0o755);
+    for dir in ["data/luciole", "data/luciole/scripts"] {
+        assert_eq!(mode_of(&root.join(dir)), 0o755, "{dir}");
+    }
+    assert_eq!(backend.install(id, &binaries).status, ComponentStatus::AlreadyInstalled);
+    assert_eq!(backend.inspect(id, &binaries).status, ComponentStatus::Installed);
+    assert_eq!(backend.uninstall(id).status, ComponentStatus::Removed);
+    assert!(!root.join("data/luciole").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn luciole_script_is_not_applicable_without_luciole() {
+    let f = tempdir().unwrap();
+    let binaries = binaries_in(f.path());
+    let root = f.path().join("root");
+    let session = static_menu_session(f.path(), &["nautilus"], false);
+    let backend = linux_with(&root, session, scripted_tools(Vec::new()));
+    let report = backend.install(ComponentId::LucioleScript, &binaries);
+    assert_eq!(report.status, ComponentStatus::NotApplicable);
+    assert!(report.message.contains("Luciole"), "{}", report.message);
+    assert!(!root.join("data/luciole").exists());
 }
