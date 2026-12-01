@@ -249,6 +249,13 @@ fn location(roots: &XdgRoots, id: ComponentId) -> Option<PathBuf> {
                 .join("scripts")
                 .join(NAUTILUS_SCRIPT_NAME),
         ),
+        ComponentId::LucioleScript => Some(
+            roots
+                .data_home
+                .join("luciole")
+                .join("scripts")
+                .join(NAUTILUS_SCRIPT_NAME),
+        ),
         ComponentId::WindowsContextMenu
         | ComponentId::TraySupport
         | ComponentId::NautilusAccel
@@ -417,6 +424,10 @@ fn desired_file(
         }
         // WHY dùng lại script Nautilus: Caja truyền file đã chọn qua argv giống hệt Nautilus.
         ComponentId::CajaScript => {
+            nautilus_script_body(&binaries.morphix).map(|body| (body, EXECUTABLE_MODE))
+        }
+        // WHY dùng lại script Nautilus: Luciole truyền đường dẫn file đã chọn qua argv.
+        ComponentId::LucioleScript => {
             nautilus_script_body(&binaries.morphix).map(|body| (body, EXECUTABLE_MODE))
         }
         ComponentId::WindowsContextMenu
@@ -840,6 +851,7 @@ fn file_manager_of(id: ComponentId) -> Option<(&'static str, &'static str)> {
         ComponentId::NemoScriptMenu => Some(("nemo", "Nemo")),
         ComponentId::ThunarAction => Some(("thunar", "Thunar")),
         ComponentId::CajaScript | ComponentId::CajaScriptMenu => Some(("caja", "Caja")),
+        ComponentId::LucioleScript => Some(("luciole", "Luciole")),
         _ => None,
     }
 }
